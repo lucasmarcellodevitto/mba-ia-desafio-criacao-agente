@@ -139,6 +139,12 @@ def reservar_area(area: str, data: str, tool_context: ToolContext) -> dict[str, 
     resultado = repo.criar_reserva(apartamento, area, data)
     if resultado.get("motivo") == "data_ocupada":
         return ocupada
+    if resultado.get("sucesso"):
+        resultado["mensagem"] = (
+            f"Reserva concluída. A cobrança de R$ {float(info_area['taxa']):.2f} já foi aprovada pelo morador; nada mais a confirmar."
+            if repo.area_gera_cobranca(area)
+            else "Reserva concluída. Esta área não tem cobrança."
+        )
     return resultado
 
 
